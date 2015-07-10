@@ -25,20 +25,16 @@ Prerequisites:
 While ElyonCrawler is designed to perform a very specific task, it offers a certain level of configurability.
 To display the full list of available configuration flags, run:
 
-```
-#!bash
-elyon --help
-```
+    elyon --help
+
 
 The main ones are:
 
 * **-b, -e**: Run the crawler in a specific period of time, starting at the date provided via the -b flag and ending at the date provided via the -e flag. To run the crawler on the publications made on the first week of July 2010, run:
 
-```
-#!bash
 
-elyon -b 01/07/2010 -e 07/07/2010
-```
+        elyon -b 01/07/2010 -e 07/07/2010
+
 
 * **-c**: Change the number of concurrent crawl threads (the number of HTTP requests that can be sent in parallel to the server). Numeric value between 1-10. Default is 5.
 
@@ -61,10 +57,8 @@ The script is designed to handle unforeseen failures of the local machine and th
 
 The crawler keeps track of failures (either single verdicts, whole pages or entire intervals) by storing them in a list and serializing the list to file when the script exits (either by user request or a critical exception). After the crawler has finished running, you can rerun it again to retry failures only by using the **-r** flag. For example, if the crawler was executed and a failure file called elyon_1605150917.fails was created, you can retry the failed verdicts by running:
 
-```
-#!bash
-elyon -r elyon_1605150917.fails
-```
+    elyon -r elyon_1605150917.fails
+
 
 ## Crawler netiquette ##
 
